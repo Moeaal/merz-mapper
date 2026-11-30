@@ -5,9 +5,10 @@
 > **TESTED** (measured result logged), **PLANNED** (in proposal), **PROPOSED**
 > (suggested, not agreed), **UNKNOWN**.
 
-**Last updated:** 2026-11-20 | **Phase:** Hardware bring-up (pre-O1); **on track for G1 (18 Dec)**, about 1-1.5 weeks ahead on the work in the student's control (progress check below)
+**Last updated:** 2026-11-30 | **Phase:** Hardware bring-up (pre-O1); **on track for G1 (18 Dec)**, about 1-1.5 weeks ahead on the work in the student's control (progress check below)
 
 ## Where things stand
+- **2026-11-30 (logbook 2026-11-30):** **RPLIDAR S2 up** on the Jetson (`sllidar_s2_launch.py`, CP210x `10c4:ea60`, FW 1.02, health OK, DenseBoost 32 kHz, `/scan` **10.01 Hz**); 1 m check, repo launch and bench bag still to do. Switching the main LIDAR from C1 to S2 is PROPOSED (decisions #31/#33, student to approve). **RealSense D435i on loan from Dr Wright** as a D455 stand-in (same SDK/driver/BMI055 IMU): librealsense + realsense-ros v2.58.4/4.58.4 run, but the camera enumerated at **USB 2.1** (480M) -> no IMU, small profiles only. IMU go/no-go (#22) **still open**; needs a USB 3 C-to-A cable into a Jetson USB-A port.
 - **2026-11-10 Jetson bring-up (student; logbook 2026-11-10, values to fill):** JetPack 6.2.x flashed from microSD (firmware already compatible) -> **L4T R36.4.7, Ubuntu 22.04.5**; SSH, GitHub (SSH key) and Claude Code on the Jetson; **ROS 2 Humble** (`ros-humble-desktop` + `ros-dev-tools`, decisions #32); `sllidar_ros2` built; **RPLIDAR C1 publishing `/scan`** with `sllidar_c1_launch.py` (decisions #31). Rate, 1 m check and USB IDs still to log. Repo now has separate C1/S2 LIDAR configs (decisions #33). `.gitignore` now ignores `ros2_ws/src/third_party/` (e4700f8). **Whole workspace built on the Jetson** (all 12 packages; realsense not yet). `colcon test`: 389 tests, 41 third-party lint failures (ignored), 1 ours (merz_sim launch test path; fixed on `logbook/2026-11-10-build`). LIDAR bench bag: 10.0 Hz. Test fix merged (PR #20). **C920 running** via `merz_bringup c920.launch.py` (student report; rate and USB ID to log).
 - **2026-11-09 hardware received:** Jetson Orin Nano 8 GB Dev Kit, 4-wheel rover (12 V motors, no encoders), C920, RPLIDAR C1 (stand-in), 2x Waveshare Motor Driver HAT (PCA9685 + TB6612FNG, I2C). **D455 and S2 on the way.** Bench power from mains; battery not chosen (4S LiPo considered).
 - **Motor/power plan (PROPOSED):** HATs jumper-wired to the Jetson I2C (decisions #28); kill switch on the 12 V motor supply before any wheel test (#29); 4S LiPo -> buck to 12 V (#30). **2026-11-20: power board = stripboard + ready-made modules, no PCB (decisions #37, DECIDED); regulators 2x Pololu D36V50F12 + 1x D36V50F5 (#38, PROPOSED). Battery 4S, LiPo vs Li-ion to settle with Dr Wright Mon 23 Nov.** Wheels spin from the Jetson (bench test 2026-11-16); PCA9685 backend written (decisions #35).
@@ -78,7 +79,7 @@
 8. When the D455 arrives: librealsense RSUSB build (plan §5.2 Wed) and the **IMU go/no-go** (#22) the same day.
 
 ## Active blockers
-- D455 and S2 not yet arrived (D455 needed for the IMU in the EKF; not needed for a scan-only first map).
+- D455 not yet arrived (S2 arrived 25 Nov, working 30 Nov). D435i on loan as a stand-in, but blocked on a USB 3 cable (currently USB 2, no IMU).
 - **Rover not self-contained** (mains extension, breadboard, bench supply): blocks every floor test. Needs battery + buck (OPEN_ISSUES #29, decisions #30), wiring off the breadboard, mounting (rover CAD).
 - Motor stall current unknown - not a blocker for bench tests (HAT current limit + student's own supply); needed for battery wiring (OPEN_ISSUES #28).
 - Watch: D455 IMU on JetPack 6 (#22); L4T 36.4.7 vs planned 36.5.2 (#27).
