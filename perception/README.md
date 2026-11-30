@@ -1,7 +1,9 @@
 # perception/ - sign-reading prototype for O3 (PROPOSED)
 
-**Status: PROPOSED prototype, not robot code, no ROS.** It has run only on SYNTHETIC images in a cloud container
-(CPU, RapidOCR). It has not run on Merz Court photos, a webcam, PaddleOCR's own models or the Jetson. Plan, datasets
+**Status: PROPOSED prototype, not robot code, no ROS.** It has run on SYNTHETIC images (cloud, CPU, RapidOCR) and on
+the student's Windows laptop with a webcam (2026-11-07, `--ocr rapid`; result not logged). 87 real Merz Court door-sign
+photos (floor 9) and their truth sheet `signs.csv` were collected on 2026-11-25 (local only, not in git: they show staff
+names), but have **not yet been scored**. Not yet run with PaddleOCR's own models or on the Jetson. Plan, datasets
 and results: `docs/research/perception-plan.md`. Photo walk: `PHOTO_CHECKLIST.md`.
 
 Pipeline: image or webcam frame -> detector (none / YOLOE zero-shot / fine-tuned YOLO) -> crop each sign (+10%) ->
@@ -17,10 +19,10 @@ this is the proposed O3 measurement.
 | `merz_signs/ocr.py` | PaddleOCR / RapidOCR wrappers and result parsing |
 | `merz_signs/detector.py` | Whole-image, YOLOE (text prompts) and YOLO detectors |
 | `merz_signs/pipeline.py` | Joins the parts; `SignPipeline.process(image) -> dict` |
-| `config/sign_formats.yaml` | Room-number regexes (placeholder until the real format is seen), detector settings |
+| `config/sign_formats.yaml` | Room-code regex `C\d{3}` (from the real signs, decisions #39), name handling (#40), detector settings |
 | `samples/make_synthetic_signs.py` | SYNTHETIC sign images + truth CSVs + YOLO labels, for testing only |
 | `train/` | Dataset YAML, area-based train/val split, fine-tune script (Ultralytics) |
-| `tests/` | 33 unit tests, no models needed |
+| `tests/` | 34 unit tests, no models needed |
 
 ## Set up (laptop, Python 3.12; PaddleOCR lists 3.8-3.12)
 ```bash
@@ -71,7 +73,8 @@ On the robot the equivalent is `tools/eval/ocr_rate.py` against the SQLite datab
 can be used before the robot exists.
 
 ## Known limits
-- The room regex is a placeholder: the real Merz Court sign format is UNKNOWN.
+- The room regex is `C\d{3}` from the 2026-11-25 photo walk (decisions #39). Signs without a C-code (Cleaners, Plant
+  Room 7, the "Room E4.25" sign) are not yet handled (OPEN_ISSUES #33).
 - The sharpness gate is off (`min_sharpness: 0`) until thresholds are measured on real crops.
 - `PaddleEngine.recognise` (recognition-only re-read with PaddleOCR 3.x) has not been run; only the RapidOCR path ran.
 - The two-reads agreement rule of the ROS `sign_reader_node` is not reproduced here; scoring uses a per-sign vote

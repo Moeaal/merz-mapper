@@ -1,6 +1,6 @@
 # merz_semantic_map
 
-**Status: IMPLEMENTED - not yet built or tested on hardware.**
+**Status: IMPLEMENTED - built with `colcon build` on the Jetson (ROS 2 Humble, 2026-11-10); never run on hardware.**
 
 Works out where each detected landmark is in the map (O4) and stores it in SQLite (O6). Schema: `docs/software/database-schema.md`.
 

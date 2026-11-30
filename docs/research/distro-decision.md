@@ -1,5 +1,9 @@
 # JetPack, Ubuntu and ROS 2 distro for the Jetson Orin Nano (OPEN_ISSUES #2)
 
+> **Outcome (2026-11-10):** the student installed JetPack 6.2.x (L4T R36.4.7, what the microSD image gave) + Ubuntu
+> 22.04.5 + ROS 2 Humble desktop (decisions #32). The D455 IMU go/no-go (#22) is still open (D435i stand-in on USB 2,
+> 2026-11-30). Questions below about the Raspberry Pi distro no longer matter: development happens on the Jetson.
+
 **Status: PROPOSED, not agreed.** Written 2026-11-05 for the student and Dr Wright. Nothing in this file has been run on the
 Merz Mapper hardware: every support claim below comes from upstream sources, release indexes or third-party reports, each
 cited with its date. Status words follow `docs/MERZ_MAPPER_STATE.md`.

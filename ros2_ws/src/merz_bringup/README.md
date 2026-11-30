@@ -1,7 +1,8 @@
 # merz_bringup
 
-**Status: IMPLEMENTED - not yet built or tested on hardware.** Parameter names and topics are from driver docs
-and source, and have not been checked against the real devices.
+**Status: IMPLEMENTED - built with `colcon build` on the Jetson (ROS 2 Humble, 2026-11-10).** Run on hardware so far: `lidar.launch.py` (C1), `c920.launch.py`,
+`teleop.launch.py` (DualSense) and `mapping.launch.py d455:=false base:=false` (practice map, logbook 2026-11-19).
+The S2 has run with the driver's own launch file only; the D455/D435i, Nav2 and exploration launches have not run yet.
 
 Launch files and configuration for sensors, teleop, localisation, SLAM and navigation.
 
