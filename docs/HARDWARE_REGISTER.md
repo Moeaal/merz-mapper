@@ -40,7 +40,8 @@ holes, thread, optical centre) against the real part or the manufacturer's datas
 
 Still to record for each GrabCAD model: author (uploader) name and the date accessed, so CAD renders in the poster and report
 can be credited (IEEE style: author, "title," GrabCAD Community Library, [Online]. Available: URL. Accessed: date). The files
-are kept on the student's laptop (not in the repo; 2026-12-01).
+are kept on the student's laptop in `hardware/cad/third_party/` (ignored by git; the student's own mount
+designs go in `hardware/cad/mounts/`, which is in git; 2026-12-01).
 
 ## Notes
 - 2026-12-01: CAD models collected (rover plate and HAT from Dr Wright; S2, Jetson, D455, C920 from GrabCAD); see "CAD models" above.
