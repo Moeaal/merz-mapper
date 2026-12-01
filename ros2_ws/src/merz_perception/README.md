@@ -1,7 +1,8 @@
 # merz_perception
 
-**Status: IMPLEMENTED - not yet built or tested on hardware.** There is no trained Merz model, and the room number
-format and sharpness threshold are placeholders.
+**Status: IMPLEMENTED - built with `colcon build` on the Jetson (ROS 2 Humble, 2026-11-10); never run on hardware.** There is no trained Merz model yet, and the sharpness
+threshold is a placeholder. The room code format is set from real signs: `C\d{3}` (decisions #39), and the rest of the
+sign is kept as the room name (decisions #40).
 
 Finds landmarks with YOLO and reads room numbers from door signs (O3).
 

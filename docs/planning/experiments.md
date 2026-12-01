@@ -8,14 +8,14 @@ Date and time, lighting, people present, door states, software commit, parameter
 state. Run three times or more, or take 20 or more samples, where practical. Report mean, SD, max, RMSE and 95% CI, and
 show the per-sample distribution, not only the mean.
 
-Ground truth must be 3-5 times more accurate than the target. Laser meter: note the accuracy on its datasheet when it
-arrives (HARDWARE_REGISTER has none yet).
+Ground truth must be 3-5 times more accurate than the target. Laser meter: note the accuracy on its datasheet in
+HARDWARE_REGISTER (ordered by the supervisor; accuracy not yet recorded, 2026-11-30).
 
 ## O1: sensors and first manual map (G1, by 18 Dec 2026)
 - **Measure:** each sensor at its expected rate; TF tree complete; one map of a corridor by manual driving.
 - **Procedure:** `docs/runbooks/build-guide.md` sections 4-6, recording a bag.
 - **Pass:** all sensors publishing at the same time; a map saved; the bag replays. Aim for ~11 Dec (OPEN_ISSUES #5).
-- **Threats:** battery and USB power under full load; IMU frame wrong (check by rotating by hand).
+- **Threats:** battery and USB power under full load (no powered hub, decisions #41); IMU frame wrong (check by rotating by hand); D435i stand-in only on USB 2 so far.
 
 ## O2: map coverage and wall accuracy
 - **Hypothesis:** autonomous exploration covers >=90% of the corridor area, with walls within 0.15 m.

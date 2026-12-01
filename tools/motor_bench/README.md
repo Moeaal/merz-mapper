@@ -1,7 +1,8 @@
 # Motor bench test (not ROS)
 
 Spins each of the four wheels on its own, slowly, so the student can record which HAT channel drives which wheel and
-which way "+" turns it. Status: **IMPLEMENTED** (unit tests with a fake I2C bus only). Not yet run on hardware.
+which way "+" turns it. Status: **IMPLEMENTED; run on the rover with the wheels lifted** on 2026-11-16 and 2026-11-19 (wheel map, starting duty,
+speed; logbook entries of those dates, decisions #36). Unit tests use a fake I2C bus. On the Jetson the bus is 7.
 
 Before running: wheels off the ground, bench-supply output button within reach (decisions #29), HATs wired with
 **SDA, SCL and GND only** (decisions #28), 12 V on both HAT VIN terminals (the HAT's I2C logic is powered from VIN).

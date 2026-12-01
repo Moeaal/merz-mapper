@@ -3,6 +3,10 @@
 **Status: PROPOSED** (2026-11-05, branch `perception-prototype`). Nothing here is agreed with the supervisor.
 Nothing has run on Merz Court photos, the C920, the D455 or the Jetson. The prototype is in `perception/`.
 
+> **Update 2026-11-30:** the real sign format is now known (photo walk 2026-11-25, 87 photos of 11 floor-9 doors):
+> room ID = C-code, regex `C\d{3}` (decisions #39), the rest of the sign kept as the room name (decisions #40). The
+> "placeholder regex" below is history. The photos are not yet scored. Unit tests: 34 passed.
+
 O3 target (proposal, `docs/planning/experiments.md`): **at least 85% of the door signs in the test area read correctly.**
 
 ## 1. Summary

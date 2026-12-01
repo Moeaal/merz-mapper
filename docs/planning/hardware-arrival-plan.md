@@ -5,6 +5,15 @@ repository is IMPLEMENTED: it is written, and the unit tests and a cloud ROS 2 H
 Jetson or the rover. Expect to fix commands, topic names and parameters as you go. Each time you do, change this file and
 `docs/runbooks/build-guide.md`.
 
+> **Status update 2026-11-30** (what actually happened; the plan below is kept as written):
+> - **Done:** week 1 (parts arrived 9 Nov; D1 submitted), week 2 (Jetson flashed by microSD, Humble desktop, workspace built
+>   and tested), most of week 3 (C1 LIDAR, C920, S2 driver, bench bags), and from week 4 the motors (2 Waveshare HATs, `pca9685`
+>   backend, not a serial controller), gamepad teleop and the R2 link-loss test, all with the wheels lifted. Practice map 19 Nov.
+> - **Different from the plan:** Jetson user is `moe`, not `merz` (§3.1); no wheel encoders (decisions #10); no powered hub or
+>   5 V converter (decisions #41); D435i on loan as a D455 stand-in; root still on the microSD.
+> - **Behind:** mounts (week 3), battery power board and assembly (week 4), udev rules, D455/IMU test. These are now the
+>   critical path to the first map (target Fri 11 Dec). Current position: `docs/MERZ_MAPPER_STATE.md`.
+
 How this file relates to the others:
 - `docs/runbooks/build-guide.md`: the **commands** for each hardware step. This file says **when** to run them, **why**, and what
   must be finished before the next step starts.
@@ -122,7 +131,8 @@ git push -u origin hw/sensor-poses          # then open a PR on GitHub
 
 ### 3.1 One-off set-up (Week 2)
 1. **Make the Jetson user `merz`** when you set up Ubuntu. The paths in `merz_perception/config/perception.yaml` assume
-   `/home/merz/...`. If you choose another name, change those paths.
+   `/home/merz/...`. If you choose another name, change those paths. *(2026-11-10: the user is `moe`; the paths are still to
+   change, OPEN_ISSUES #26.)*
 2. **Give the Jetson access to GitHub.** The simplest way is an SSH key:
    ```bash
    ssh-keygen -t ed25519 -C "merz-jetson"
@@ -443,6 +453,9 @@ Bench work: the sensors sit on the desk, connected to the Jetson. Follow build-g
 ### 5.4 Week 4 (30 Nov-4 Dec): motors, gamepad, safety and assembly
 **Every motor test this week is done with the wheels off the ground, with the emergency stop in reach.**
 
+*Mon 30 Nov and Tue 1 Dec were done early (16-19 Nov): the rover has 2 Waveshare HATs, not a serial controller, so the
+`pca9685` backend replaced the steps below (decisions #35, #36). Use `base.launch.py backend:=pca9685`.*
+
 **Mon 30 Nov: motor controller**
 - From the controller's manual, fill in `merz_base/config/base.yaml`: `backend`, port, baud, command format, stop
   command and scale (serial), or the pins (GPIO). If the controller's protocol does not fit the text format (binary
@@ -581,16 +594,16 @@ Write the report **as you go**: each experiment's method, results table and figu
 
 ## 6. Code still to write
 
-Everything below is **PROPOSED**: none of it exists yet. Ask Claude Code for each one when you reach it, giving it the
+Everything below is **PROPOSED** unless marked DONE. Ask Claude Code for each one when you reach it, giving it the
 facts you measured. Items 1-4 are safety-related and must be done before autonomous motion.
 
 | # | What | Why | When | Size |
 | --- | --- | --- | --- | --- |
-| 1 | **Real motor interface** in `merz_base`: fill in `base.yaml`; if the controller uses binary packets (Sabertooth packetised serial, RoboClaw, etc.) or RC PWM, a new backend class in `backends.py` with tests; a udev rule for `/dev/merz_motors` | The serial backend only sends text commands; the rover's controller is unknown | Week 4 | Small-medium |
+| 1 | **DONE 2026-11-16/19:** `pca9685` backend (decisions #35, #36). Originally: **Real motor interface** in `merz_base`: fill in `base.yaml`; if the controller uses binary packets (Sabertooth packetised serial, RoboClaw, etc.) or RC PWM, a new backend class in `backends.py` with tests; a udev rule for `/dev/merz_motors` | The serial backend only sends text commands; the rover's controller is unknown | Week 4 | Small-medium |
 | 2 | **Independent stop** (decisions #19): either use the controller's own serial watchdog, or a small microcontroller (an Arduino, say) that cuts the motor enable unless it gets a heartbeat from the Jetson, plus a heartbeat publisher in `merz_base` | If the Jetson or `base_node` dies, nothing stops the motors (safety-review.md R1) | Week 4, before autonomy | Medium |
 | 3 | **Nav2 safety fixes:** `velocity_smoother.velocity_timeout` to 0.5 s (R4); `navigate_through_poses` no-motion tree (decisions #18); error handling in `base_node` (R3); lock fix in `mission_node` (R10) | Open findings in `docs/software/safety-review.md` | Week 9 | Small |
 | 4 | **`nav2_collision_monitor` and a latched e-stop lock** in twist_mux on a gamepad button (decisions #20) | Short-range stop at sensor rate; autonomy stays stopped after the deadman is released (R5, R6) | Week 9 | Medium |
-| 5 | **YOLO training set-up:** `tools/train/merz.yaml` (dataset file with the 5 classes), a training script with a fixed seed, and a split that keeps one corridor out | Nothing trains the model yet; `tools/export_tensorrt.md` assumes `merz_yolo.pt` exists | Week 7 | Small |
+| 5 | **DONE (prototype):** `perception/train/` (dataset YAML, split, fine-tune script). Originally: **YOLO training set-up:** `tools/train/merz.yaml` (dataset file with the 5 classes), a training script with a fixed seed, and a split that keeps one corridor out | Nothing trains the model yet; `tools/export_tensorrt.md` assumes `merz_yolo.pt` exists | Week 7 | Small |
 | 6 | **RViz/Foxglove layouts** for mapping and navigation (map, scan, TF, costmaps, frontiers, keep-out mask) | Only `description.rviz` exists | Week 3-5 | Small |
 | 7 | **Calibration analysis scripts:** IMU bias and noise from a bag; straight-line and square-test errors from `/odom_scan` and `/odometry/filtered`; D455 wall-distance check | build-guide.md asks for these numbers, but no tool computes them | Week 5 | Small |
 | 8 | **Plan-to-map alignment tool:** rigid transform from named corners measured in the plan and picked in the map, then transforms `walls.csv`, the corridor polygon and `truth.csv` into the map frame | The O2, O4 and O8 scripts need truth in the map frame | Week 10 | Small |

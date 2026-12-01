@@ -1,6 +1,6 @@
 # merz_description
 
-**Status: IMPLEMENTED - not yet built or tested on hardware.** The sensor poses are placeholders.
+**Status: IMPLEMENTED - built with `colcon build` on the Jetson (ROS 2 Humble, 2026-11-10).** The sensor poses are still placeholders: they are measured once the mounts are made.
 
 The rover's URDF. All numbers are in `config/sensor_poses.yaml`, so measuring the rover needs no XML edits.
 
@@ -13,7 +13,7 @@ base_link -> laser
 `base_link` lies on the floor at the centre of rotation, so each `z` is a height above the floor.
 `odom->base_link` belongs to the EKF and `map->odom` to SLAM Toolbox.
 
-## Check it (on the Jetson or Pi)
+## Check it (on the Jetson)
 ```bash
 xacro $(ros2 pkg prefix merz_description)/share/merz_description/urdf/merz_rover.urdf.xacro > /tmp/merz.urdf
 check_urdf /tmp/merz.urdf

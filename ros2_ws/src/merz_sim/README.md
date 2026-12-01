@@ -1,11 +1,11 @@
 # merz_sim
 
-**Status: IMPLEMENTED - not yet built or tested on hardware, and NOT YET RUN IN ROS OR GAZEBO.** Everything here is
+**Status: IMPLEMENTED - built with `colcon build` on the Jetson (2026-11-10), but NOT YET RUN IN GAZEBO** (optional: it needs an x86 PC). Everything here is
 PROPOSED. The code was written in a cloud container where ROS 2 and Gazebo could not be installed (see "What was and was
 not run" below). Only the pure-Python parts (world generator, bridge table, xacro expansion, config cross-checks,
 simulated base logic) have been run, as unit tests. Expect corrections the first time it is launched.
 
-A Gazebo simulation, so that SLAM Toolbox, Nav2 and frontier exploration can be developed before the rover arrives.
+A Gazebo simulation, so that SLAM Toolbox, Nav2 and frontier exploration can be developed away from the rover (optional; development now happens on the real rover).
 It runs the **real** configuration from `merz_bringup` and `merz_exploration` (EKF, rf2o, SLAM, Nav2, twist_mux,
 explore_lite), unchanged apart from `use_sim_time`. The simulator publishes the same topics and frames as the real
 drivers, so whatever is tuned here carries over to the rover.
@@ -26,7 +26,7 @@ drivers, so whatever is tuned here carries over to the rover.
 
 ## Distro and simulator choice (PROPOSED)
 - **ROS 2 Humble + Gazebo Fortress** by default. Humble is what JetPack 6 (Ubuntu 22.04) gives, and is the
-  repository's target (decisions #6, OPEN_ISSUES #2, `docs/CLAUDE_CODE_ROADMAP.md`). Fortress is the Gazebo release
+  repository's platform (decisions #32, OPEN_ISSUES #2). Fortress is the Gazebo release
   Humble's own binaries (`ros-humble-ros-gz`, from packages.ros.org) are built against [S1].
 - **Caveat:** Fortress is reported to reach end of life in September 2026 [S2] (a secondary source; the official
   gazebosim.org page could not be reached from this session). The binaries stay installable but get no fixes.

@@ -1,6 +1,6 @@
 # Keep-out masks for glass
 
-**Status: IMPLEMENTED - not yet built or tested on hardware.** Real masks need a real map, and `.pgm` files are not kept
+**Status: IMPLEMENTED - no real keep-out mask yet.** Real masks need a real map, and `.pgm` files are not kept
 in git, so there is none here yet.
 
 A mask is a copy of a saved map with the forbidden areas painted black.

@@ -1,4 +1,5 @@
-# Rover base driver. The rover is not yet known (OPEN_ISSUES #1), so every value here is a placeholder.
+# Rover base driver. The rover uses the pca9685 backend (2x Waveshare HAT, section (0)); values marked TODO are still
+# bench estimates or placeholders until measured on the floor.
 # The default backend is mock, so nothing can move until someone chooses a real backend on purpose.
 base_node:
   ros__parameters:

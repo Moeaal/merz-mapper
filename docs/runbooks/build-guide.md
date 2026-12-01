@@ -1,39 +1,40 @@
 # Merz Mapper build guide
 
-**Not yet verified on hardware.** None of these steps has been run. Expect some commands, topic names and parameter names to
-need correcting, and fix this guide as you go. Log every test in `docs/logbook/`. Keep to the safety checklist in
+**Partly verified on hardware (2026-11-30).** Run so far: LIDAR bring-up (C1; S2 with the driver's launch file), C920,
+motor and teleop tests with the wheels lifted, and a hand-moved practice map. Everything else has not been run yet. Expect
+some commands, topic names and parameter names to need correcting, and fix this guide as you go. Log every test in `docs/logbook/`. Keep to the safety checklist in
 `ros2_ws/src/merz_bringup/README.md` before any motion.
 
-Assumes JetPack 6.x + Ubuntu 22.04 + ROS 2 Humble (decisions #6, still to be confirmed with Dr Wright).
+Platform: JetPack 6.2.x (L4T R36.4.7) + Ubuntu 22.04.5 + ROS 2 Humble (decisions #32, installed 2026-11-10).
 
 ## 1. Parts and connections
 | Device | Connects to | Cable or link | Power | Notes |
 | --- | --- | --- | --- | --- |
-| Jetson Orin Nano | - | - | Rover battery via DC-DC (rating: check against the Jetson supply) | The computer |
+| Jetson Orin Nano | - | - | 4S LiPo -> fused 12 V lane (Pololu D36V50F12) -> 5.5 x 2.5 mm barrel plug (decisions #41) | The computer |
 | NVMe SSD | Jetson M.2 slot | - | From Jetson | Boot and data disk |
 | RealSense D455 | Jetson USB 3 port, **direct, not via the hub** | USB-C 3.1 cable (short, good quality) | USB bus | Must show as USB 3.x |
-| Powered USB hub | Jetson USB port | USB 3 | Rover battery via DC-DC, **not mains** | Must work on battery |
-| RPLIDAR S2 adapter | Hub | USB + adapter board | 5 V: start-up current up to 1.5 A, about 0.5 A running [H1] | `/dev/rplidar` |
-| Logitech C920 | Hub | USB | USB bus | `/dev/c920` |
-| Gamepad dongle | Hub | USB | - | Not yet bought |
-| Motor controller or H-bridge | See `merz_base` | Unknown until the rover arrives | Rover battery | Keep motor power separate from logic |
+| Powered USB hub | Jetson USB port | USB 3 | Rover battery via DC-DC, **not mains** | **Not in the current plan** (decisions #41): only if a USB device drops out |
+| RPLIDAR S2 adapter | Jetson USB-A (data + extra power lead; 2026-11-30) | USB + adapter board | 5 V: start-up current up to 1.5 A, about 0.5 A running [H1] | `/dev/rplidar` |
+| Logitech C920 | Jetson USB | USB | USB bus | `/dev/c920` |
+| Gamepad (Sony DualSense) | Jetson Bluetooth (or USB-C cable) | Bluetooth | Own battery | Paired 2026-11-19 |
+| 2x Waveshare Motor Driver HAT (PCA9685 + TB6612FNG) | Jetson header I2C bus 7: SDA pin 3, SCL pin 5, GND pin 6 only (decisions #34) | Jumper wires | 4S LiPo -> E-stop -> fused 12 V lane (decisions #41) | Never connect the HAT's 5 V or 3.3 V to the Jetson |
 
 ```
-                    Rover battery ---[power cut]---+------> Motor controller / H-bridge --> Motors
-                                                   |
-                                                   +--[DC-DC]--> Jetson Orin Nano
-                                                   |              |  |  M.2: NVMe SSD
-                                                   |              |  +--USB 3--> RealSense D455 (direct)
-                                                   |              +-----USB 3--> Powered hub
-                                                   |                              |- RPLIDAR adapter -> RPLIDAR S2
-                                                   +--[DC-DC]--> Powered hub      |- Logitech C920
-                                                                                  +- Gamepad dongle
-                     Jetson <-- USB serial or GPIO --> Motor controller (see merz_base)
+  4S LiPo --XT60--[F1]--[SW1 main switch]--+--[F2]--[12 V buck]--> Jetson Orin Nano (barrel jack)
+                                           |                         |  USB 3 --> RealSense D455 (direct)
+                                           |                         |  USB   --> RPLIDAR adapter -> RPLIDAR S2
+                                           |                         |  USB   --> Logitech C920
+                                           |                         |  Bluetooth: DualSense gamepad
+                                           |                         +- I2C bus 7 (SDA, SCL, GND) --+
+                                           +--[E-stop]--[F3]--[12 V buck]--> HAT 0x40 (left)  <------+
+                                                                         --> HAT 0x41 (right) <------+
 ```
-Do not fit the DC-DC converters until their input and output ratings are checked against the battery and each load. Add up the
-power budget once the rover's battery is known, and measure the real current draw (O1).
+Power plan from decisions #41 (PROPOSED design, not built). The earlier plan with a powered hub and a 5 V converter was
+dropped; add them back only if the S2 fails to spin up or a USB device drops out.
+Do not fit the DC-DC converters until their ratings are checked against the measured motor stall current (OPEN_ISSUES #28)
+and each load. Measure the real current draw of the whole rig (O1).
 
-**GPIO pins:** only for the `merz_base` GPIO backend. See `ros2_ws/src/merz_base/config/base.yaml`. Check each pin against
+**GPIO pins:** only for the `merz_base` GPIO backend (not used on this rover). See `ros2_ws/src/merz_base/config/base.yaml`. Check each pin against
 NVIDIA's Orin Nano pinout, enable PWM with `jetson-io`, and share a ground. Never power a motor from the header.
 
 ## 2. Mechanical
@@ -52,8 +53,9 @@ NVIDIA's Orin Nano pinout, enable PWM with `jetson-io`, and share a ground. Neve
      measurement uncertainty in the logbook. **Pose error goes straight into landmark error (O4).**
 
 ## 3. Jetson setup
-**Flash JetPack 6.x to the NVMe** using NVIDIA SDK Manager from an Ubuntu host (the laptop has no Linux: decisions #11; ask the
-department or use the Pi only if SDK Manager supports it). Record JetPack, L4T, CUDA and TensorRT versions in
+**Done 2026-11-10 by the host-free microSD route** (`jetson-bringup.md` §2.2): JetPack 6.2.x, L4T R36.4.7; root is on the
+microSD. The NVMe is still to fit, as the data drive for `~/merz_data` or as root (`o1-checklist.md` C). The SDK Manager route
+below needs an x86 Ubuntu host and is kept only for reference: **Flash JetPack 6.x to the NVMe** using NVIDIA SDK Manager. Record JetPack, L4T, CUDA and TensorRT versions in
 `HARDWARE_REGISTER.md`.
 
 **Power mode:**
@@ -120,12 +122,12 @@ Do these with the rover on blocks, and log each one. A failure at one step stops
 | D455 IMU | same | `ros2 topic hz /camera/camera/imu` near the gyro rate. Rotating by hand changes the angular velocity on the expected axis |
 | C920 | `ros2 launch merz_bringup c920.launch.py` | `/sign_cam/image_raw` about 10 Hz. A door sign is readable in the image at working distance |
 | URDF | `ros2 launch merz_description description.launch.py rviz:=true` | Frames in the right places. `ros2 run tf2_tools view_frames` shows one tree |
-| Gamepad | `ros2 launch merz_bringup teleop.launch.py` | `ros2 topic echo /cmd_vel_mux` moves only while the deadman is held. Fix the axis numbers in `teleop.yaml` |
-| Motors, **wheels off the ground** | `ros2 launch merz_base base.launch.py` + teleop | Right direction and sign. Kill teleop with the wheels turning: they stop within `command_timeout_s` |
+| Gamepad | `ros2 launch merz_bringup teleop.launch.py` | `ros2 topic echo /cmd_vel_mux` moves only while the deadman is held (L1 on the DualSense; axes set in `teleop.yaml`, 2026-11-19) |
+| Motors, **wheels off the ground** | `ros2 launch merz_base base.launch.py backend:=pca9685` + teleop (the default `mock` moves nothing) | Right direction and sign. Kill teleop with the wheels turning: they stop within `command_timeout_s` |
 | All at once | `ros2 launch merz_bringup sensors.launch.py` | All rates hold together for 20 minutes. Watch `tegrastats` for heat and USB errors |
 
 ## 5. Calibration
-**C920 intrinsics, with the checkerboard** (not yet bought):
+**C920 intrinsics, with the checkerboard** (owned by the student):
 ```bash
 v4l2-ctl -d /dev/c920 --set-ctrl=focus_automatic_continuous=0     # control names vary by driver; list them with --list-ctrls
 ros2 run camera_calibration cameracalibrator --size 8x6 --square 0.025 \

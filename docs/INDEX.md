@@ -9,12 +9,11 @@ Status words (CONFIRMED, IMPLEMENTED, TESTED, PLANNED, PROPOSED, UNKNOWN) are de
 | [`MERZ_MAPPER_STATE.md`](MERZ_MAPPER_STATE.md) | Current phase, next tasks, blockers, key dates. Read first |
 | [`decisions.md`](decisions.md) | Engineering decisions: reason, alternatives, evidence, status |
 | [`OPEN_ISSUES.md`](OPEN_ISSUES.md) | Problems, severity and proposed fixes |
-| [`CLAUDE_CODE_ROADMAP.md`](CLAUDE_CODE_ROADMAP.md) | The staged plan Claude Code followed to write the software |
 
 ## Planning
 | Document | What it is for |
 | --- | --- |
-| [`planning/hardware-arrival-plan.md`](planning/hardware-arrival-plan.md) | Day-by-day plan from parts arrival to May 2027 (when, and why) |
+| [`planning/hardware-arrival-plan.md`](planning/hardware-arrival-plan.md) | Day-by-day plan from parts arrival to May 2027 (when, and why); status note at the top |
 | [`planning/experiments.md`](planning/experiments.md) | Procedure and pass rule for each objective O1-O8 |
 
 ## Hardware
@@ -42,7 +41,7 @@ Status words (CONFIRMED, IMPLEMENTED, TESTED, PLANNED, PROPOSED, UNKNOWN) are de
 ## Runbooks
 | Document | What it is for |
 | --- | --- |
-| [`runbooks/o1-checklist.md`](runbooks/o1-checklist.md) | Checklist from parts arrival to the first manual map (G1 / O1) |
+| [`runbooks/o1-checklist.md`](runbooks/o1-checklist.md) | Checklist to the first manual map (G1 / O1), ticked with logbook evidence |
 | [`runbooks/jetson-bringup.md`](runbooks/jetson-bringup.md) | Jetson Orin Nano from flashing to all sensors publishing |
 | [`runbooks/build-guide.md`](runbooks/build-guide.md) | Commands for each hardware step: build, sensors, calibration, mapping, troubleshooting |
 

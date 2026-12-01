@@ -1,9 +1,11 @@
 # Software architecture
 
 Status rule: **IMPLEMENTED** means the code is in the repo. It becomes **TESTED** only when a logbook entry records a result on
-hardware. As of 2026-11-03, all the code below is IMPLEMENTED: nothing has been built with colcon or run on hardware.
-Unit tests of the pure-Python logic pass on Windows (`docs/archive/build-progress.md`). Names of third-party topics are from driver docs
-and source, and must be confirmed when the drivers run.
+hardware. **As of 2026-11-30:** all the code below is IMPLEMENTED; the whole workspace builds with `colcon build` on the Jetson
+(ROS 2 Humble, 2026-11-10) and `colcon test` passes for our packages. On hardware so far: LIDAR (C1, S2 via the driver's
+launch file), C920, rf2o + EKF + SLAM Toolbox (hand-moved practice map), `merz_base` with the `pca9685` backend and gamepad
+teleop (wheels lifted). Never run yet: perception, semantic map, exploration, Nav2. Names of third-party topics are from
+driver docs and source, and must be confirmed when each driver runs.
 
 Design rule: each package keeps its logic in plain Python modules with no `rclpy` import, wrapped by a thin `*_node.py`.
 
@@ -12,14 +14,14 @@ Design rule: each package keeps its logic in plain Python modules with no `rclpy
 | --- | --- | --- | --- |
 | `merz_interfaces` | Messages: `Detection(Array)`, `SignReading`, `Landmark(Array)` | O3, O4 | IMPLEMENTED |
 | `merz_description` | xacro URDF; poses in `config/sensor_poses.yaml` (placeholders) | O1, O4 | IMPLEMENTED |
-| `merz_bringup` | Sensor, teleop, EKF, SLAM and Nav2 config; top-level launch files; `scan_odom_relay_node` | O1, O2 | IMPLEMENTED |
+| `merz_bringup` | Sensor, teleop, EKF, SLAM and Nav2 config; top-level launch files; `scan_odom_relay_node` | O1, O2 | IMPLEMENTED; lidar, c920, teleop and mapping launches run on the Jetson (logbook 2026-11-10, 2026-11-19) |
 | `merz_perception` | `detector_node` (Ultralytics or TensorRT engine), `sign_reader_node`, `offline_batch` | O3 | IMPLEMENTED |
 | `merz_semantic_map` | `landmark_node`, SQLite database | O4, O6, O8 | IMPLEMENTED |
 | `merz_exploration` | explore_lite launch; `access_zone_node`, `junction_photo_node`, `mission_node`; `compute_access_zones` | O2, O5, O7 | IMPLEMENTED |
-| `merz_base` | `base_node`: serial, Jetson GPIO and mock backends, timeout, limits | O1 | IMPLEMENTED (rover unknown; mock by default) |
-| `merz_sim` | Gazebo simulation: parametric diff-drive rover, generated 3-entrance world, `odom_mode:=wheel|scan`; reuses the real `merz_bringup` configs (decisions #23) | O1, O2 | IMPLEMENTED (unit tests only; never built or launched) |
-| `perception/` (not ROS) | Laptop prototype: detector -> sign crop -> OCR -> room regex -> JSON; `score_ocr.py` for O3; training scripts | O3 | IMPLEMENTED (synthetic images and a laptop webcam only) |
-| `web/` (not ROS) | FastAPI route API, mobile page, QR posters, sample data | O6, O7 | IMPLEMENTED (sample data only) |
+| `merz_base` | `base_node`: `pca9685` (the rover's 2 Waveshare HATs), serial, Jetson GPIO and mock backends; timeout, limits, min-duty model | O1 | IMPLEMENTED; `pca9685` drove the motors with wheels lifted (logbook 2026-11-19); mock stays the default |
+| `merz_sim` | Gazebo simulation: parametric diff-drive rover, generated 3-entrance world, `odom_mode:=wheel|scan`; reuses the real `merz_bringup` configs (decisions #23) | O1, O2 | IMPLEMENTED (built with colcon on the Jetson; never launched - needs an x86 PC, optional) |
+| `perception/` (not ROS) | Laptop prototype: detector -> sign crop -> OCR -> room regex -> JSON; `score_ocr.py` for O3; training scripts | O3 | IMPLEMENTED (synthetic images and a laptop webcam only; 87 real floor-9 sign photos collected 2026-11-25, not yet scored) |
+| `web/` (not ROS) | FastAPI route API, data-driven site built from a rover run (`tools/web_import.py`), QR posters | O6, O7 | IMPLEMENTED (synthetic run only; frozen until O1) |
 | `tools/eval/` (not ROS) | Scripts for O2-O8 | O2-O8 | IMPLEMENTED (synthetic data only) |
 
 ## Top-level launch files
@@ -78,7 +80,7 @@ SQLite --> FastAPI --> website (phone, via an entrance QR code)
 `/mission_node/finish` (end the run), `/access_zone_node/compute` (both std_srvs/Trigger).
 
 ## Dependencies
-ROS 2 Humble (decisions #6, PROPOSED), slam_toolbox, nav2, robot_localization, twist_mux, joy, teleop_twist_joy, usb_cam, librealsense2 +
+ROS 2 Humble (decisions #32, installed on the Jetson), slam_toolbox, nav2, robot_localization, twist_mux, joy, teleop_twist_joy, usb_cam, librealsense2 +
 realsense2_camera. Source builds via `ros2_ws/merz.repos`: sllidar_ros2, rf2o_laser_odometry (decisions #14, PROPOSED), m-explore-ros2
 (decisions #7, PROPOSED). Python: Ultralytics, TensorRT (JetPack), PaddleOCR or RapidOCR, FastAPI.
 

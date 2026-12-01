@@ -1,5 +1,11 @@
 # Jetson Orin Nano bring-up runbook: from flashing to all sensors publishing
 
+> **Progress (2026-11-30):** done on the Jetson - flash (microSD route, L4T R36.4.7), ROS 2 Humble **desktop** (not
+> `ros-base`, decisions #32), workspace build and test, C1 LIDAR, C920, S2 (driver's launch file). Not yet done: NVMe,
+> D455 bring-up and IMU test (D435i stand-in stuck on USB 2), udev replug test, all sensors together. Tick-list:
+> `o1-checklist.md`.
+
+
 **Status: PLANNED. Nothing in this runbook has been run on the Merz Mapper hardware.** Expect some commands, versions and topic
 names to need correcting. When a step is done, write the result in `docs/logbook/` (date, exact versions, command, output,
 pass/fail). Only then may anything be called TESTED.

@@ -1,6 +1,7 @@
 # Merz Mapper website (demonstrator)
 
-**Status: IMPLEMENTED - not yet built or tested on hardware.** Everything shown comes from a data bundle made from a rover
+**Status: IMPLEMENTED, frozen until O1** (last change: room names from door signs, 2026-11-25, decisions #40). Checked with
+pytest and a headless browser only, not yet on real phones. Everything shown comes from a data bundle made from a rover
 run. Until the rover has run, the bundle comes from a **synthetic run** (an invented building and simulated robot, in the
 rover's real file formats), and the site says so on every page. The website is a demonstrator and is the first thing to
 cut if time runs short (decisions #5); the robot is the project.

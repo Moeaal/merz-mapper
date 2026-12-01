@@ -5,6 +5,7 @@ Plain-Python tools that run on the laptop without ROS 2. Tests: `python -m pytes
 | Path | What it does |
 | --- | --- |
 | [`eval/`](eval/) | One script per objective (O2-O8) that scores a run; optional `--json` and `--plot` output |
+| [`motor_bench/`](motor_bench/) | Bench test of the Waveshare motor HATs without ROS (PWM capped, stops all motors on exit; refuses to run while `base_node` is running). Used 2026-11-16/19 |
 | [`extract_frames.py`](extract_frames.py) | Pulls camera frames out of a rosbag for labelling a YOLO dataset |
 | [`export_tensorrt.md`](export_tensorrt.md) | How to turn the trained YOLO model into a TensorRT engine on the Jetson |
 | [`web_import.py`](web_import.py) | Turns one rover run (map, database, photos, bags, eval results) into the website's data bundle |

@@ -76,8 +76,10 @@ def test_package_xml_is_valid_and_named_after_its_folder(package):
 
 @pytest.mark.parametrize('package', PACKAGES)
 def test_every_package_has_an_honest_readme(package):
+    # The status paragraph says IMPLEMENTED, and a package README never claims TESTED: a TESTED result lives in a
+    # dated logbook entry, which the README may point to (updated 2026-11-30, once parts had run on hardware).
     text = (SRC / package / 'README.md').read_text()
-    assert 'IMPLEMENTED - not yet built or tested on hardware' in text.split('\n\n')[1]
+    assert text.split('\n\n')[1].startswith('**Status: IMPLEMENTED')
     assert not re.search(r'\bTESTED\b', text)
 
 
@@ -234,4 +236,6 @@ def test_no_core_module_imports_ros():
 
 def test_status_never_claims_tested():
     for path in SRC.glob('*/README.md'):
-        assert 'IMPLEMENTED - not yet built or tested on hardware' in path.read_text(), path
+        text = path.read_text()
+        assert '**Status: IMPLEMENTED' in text, path
+        assert not re.search(r'\bTESTED\b', text), path

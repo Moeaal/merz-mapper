@@ -1,6 +1,6 @@
 # merz_exploration
 
-**Status: IMPLEMENTED - not yet built or tested on hardware.**
+**Status: IMPLEMENTED - built with `colcon build` on the Jetson (ROS 2 Humble, 2026-11-10); never run on hardware.**
 
 Drives frontier exploration from an entrance, works out what is reachable from it (O5), photographs junctions for the
 website (O7), and saves everything at the end of a run.
