@@ -6,7 +6,7 @@
 > **TESTED** (measured result logged), **PLANNED** (in proposal), **PROPOSED**
 > (suggested, not agreed), **UNKNOWN**.
 
-**Last updated:** 2026-11-30 | **Phase:** Hardware bring-up (pre-O1), plan week 4 of 6 before G1 (18 Dec)
+**Last updated:** 2026-12-01 | **Phase:** Hardware bring-up (pre-O1), plan week 4 of 6 before G1 (18 Dec)
 
 ## Where things stand (30 Nov 2026)
 **Platform (Jetson Orin Nano 8 GB):** JetPack 6.2.x / L4T R36.4.7, Ubuntu 22.04.5, ROS 2 Humble desktop (decisions #32).
@@ -24,7 +24,7 @@ microSD; NVMe not used yet.
 | Gamepad (DualSense, Bluetooth) | Teleop works; link-loss stop TESTED (lifted) = safety review R2 | Logbook 2026-11-19 |
 | Mapping pipeline | Practice map, rover moved by hand on the bench (C1, rf2o, EKF without IMU, SLAM Toolbox): pipeline works; not the O1 map. EKF output 5.7 Hz (OPEN_ISSUES #30) | Logbook 2026-11-19 |
 | Power | Battery chosen: **4S LiPo, XT60** (decisions #41). Stripboard power board designed (two fused 12 V lanes, no 5 V lane): PROPOSED, **not bought or built**. Bench still runs from mains | decisions #37, #41 |
-| Mounts | Not designed yet; rover CAD still awaited from Dr Wright. LIDAR to stay low with the mast behind it (decisions #42) | - |
+| Mounts | Not designed yet. **CAD models collected** (rover plate + HAT from Dr Wright; S2, Jetson, D455, C920 from GrabCAD; sources in HARDWARE_REGISTER). LIDAR to stay low with the mast behind it (decisions #42) | HARDWARE_REGISTER "CAD models" |
 | Door signs (O3) | 87 photos of 11 floor-9 doors + `signs.csv` (local only, not in git). Room ID = C-code `C\d{3}` (#39); names kept (#40). OCR not yet scored on them | Logbook 2026-11-25 |
 
 **Software:** everything in `ros2_ws`, `perception/`, `tools/` and `web/` is IMPLEMENTED. Unit tests (laptop, 2026-11-30):
@@ -81,7 +81,7 @@ hardware. Website frozen until O1 (robot first), apart from the sign-name change
 
 ## Active blockers
 - **Rover not self-contained** (mains, breadboard, bench supply): blocks every floor test. Needs the power board (#37, #41),
-  wiring off the breadboard and mounts (rover CAD).
+  wiring off the breadboard and mounts (CAD models now in hand).
 - **No IMU yet:** D455 not arrived; D435i stuck on USB 2 until the cable arrives.
 - Motor stall current unknown: needed for fuse values before the board is built (OPEN_ISSUES #28).
 - Watch: D455/D435i IMU on JetPack 6 (#22); L4T 36.4.7 vs planned 36.5.2 (#27); D435i firmware 5.10.13 is below the
