@@ -20,11 +20,30 @@ DRIVER RUNNING / CALIBRATED / ON ROVER.
 | Powered USB 3.0 hub (4-port) | - | - | USB 3.0 | mains/rover supply | ORDERED by supervisor (Nov 2026; received? student to confirm). Not needed in the current power plan: USB devices run from the Jetson's ports (decisions #41) |
 | NVMe SSD 256 GB+ | - | - | M.2 | - | ORDERED by supervisor (Nov 2026; delivery date TBC) |
 | Wireless gamepad | Sony DualSense (PS5). `/joy` (2026-11-19): axes 0 LX, 1 LY, 2 RX, 3 L2, 4 R2, 5 RY, 6-7 d-pad; button 4 L1 | `joy` + `teleop_twist_joy` (`teleop.yaml`: L1 deadman, LY forward, RX turn) | USB-C cable or Bluetooth (paired and trusted 2026-11-19) | - | OWNED; teleop working (USB and Bluetooth) 2026-11-19 |
-| Mast + 3D-printed mounts | camera at ~1.5 m | - | - | - | Mast OWNED (2026-11-09); mounts to design from rover CAD |
+| Mast + 3D-printed mounts | camera at ~1.5 m | - | - | - | Mast OWNED (2026-11-09); mounts to design from the CAD models below |
 | Calibration checkerboard | - | `camera_calibration` | - | - | OWNED by student (2026-11-09) |
 | Laser distance meter | 40 m+ | - | - | battery | ORDERED by supervisor (Nov 2026; delivery date TBC) |
 
+## CAD models (for mount design)
+Collected by the student by 2026-12-01; stored on the student's laptop. All are PLANNED inputs to the mount design; none is checked against the real part yet.
+GrabCAD Community models are uploaded by users, not by the manufacturer: check the key dimensions (overall size, mounting
+holes, thread, optical centre) against the real part or the manufacturer's datasheet drawing before printing a mount.
+
+| Part | Source | Notes |
+| --- | --- | --- |
+| Rover base plate | Dr Wright (supervisor) | The university rover's own CAD |
+| Waveshare Motor Driver HAT | Dr Wright (supervisor) | |
+| RPLIDAR S2 | GrabCAD: "RP LIDAR S2 Slamtec", https://grabcad.com/library/rp-lidar-s2-slamtec-2 | |
+| Jetson Orin Nano Developer Kit | GrabCAD: "Jetson Orin Nano Simplified", https://grabcad.com/library/jetson-orin-nano-simplified-1 | Simplified model: outline and mounting holes only, as the name says |
+| RealSense D455 | GrabCAD: "INTEL REALSENSE DEPTH CAMERA D455", https://grabcad.com/library/intel-realsense-depth-camera-d455-1 | The borrowed D435i is a different size; a bracket on the 1/4-20 thread suits both |
+| Logitech C920 | GrabCAD: "Logitech HD Pro Webcam C920", https://grabcad.com/library/logitech-hd-pro-webcam-c920-1 | |
+
+Still to record for each GrabCAD model: author (uploader) name and the date accessed, so CAD renders in the poster and report
+can be credited (IEEE style: author, "title," GrabCAD Community Library, [Online]. Available: URL. Accessed: date). The files
+are kept on the student's laptop (not in the repo; 2026-12-01).
+
 ## Notes
+- 2026-12-01: CAD models collected (rover plate and HAT from Dr Wright; S2, Jetson, D455, C920 from GrabCAD); see "CAD models" above.
 - 2026-11-02: supervisor ordered everything on `Rover_Parts_List.xlsx`; delivery expected within a few days, rover arriving with the parts. Rover CAD to be shared by supervisor (for mount design). Gamepad, mast,
   mounts, checkerboard and QR posters were not on that list.
 - Proposal Table 2 says D455 range "0.4-6 m"; Intel lists **0.6-6 m** ideal

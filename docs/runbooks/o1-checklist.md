@@ -61,7 +61,7 @@ go on to the next Tier 1 item; do not start Tier 2. Tier 3 waits until Tier 1 is
 - [ ] Bags are on the NVMe; free space checked
 
 ### F. Sensors on a moving platform (week 4)
-- [ ] **[ROVER]** Mast and mounts designed from the rover CAD and printed, or a temporary rigid mount (tape and cable ties are fine for G1) -> *mast owned; LIDAR low with the mast behind it (decisions #42); rover CAD still awaited*
+- [ ] **[ROVER]** Mast and mounts designed from the rover CAD and printed, or a temporary rigid mount (tape and cable ties are fine for G1) -> *mast owned; LIDAR low with the mast behind it (decisions #42); CAD models collected 2026-12-01 (rover plate + HAT from Dr Wright, sensors and Jetson from GrabCAD; HARDWARE_REGISTER)*
 - [ ] LIDAR level, with a clear view; nothing of the rover in the scan plane (check `/scan` in RViz)
 - [ ] **[ROVER]** Power for the moving rig: battery + DC-DC for the Jetson and hub, ratings checked first (runbook §8); or the bench supply on a
       trolley with a long lead, if the battery is not ready -> *4S LiPo chosen; stripboard power board designed (decisions #37, #41), parts not
