@@ -56,6 +56,7 @@ flowchart LR
 | [`docs/`](docs/) | Project memory, plans, runbooks, research, logbook and meeting minutes |
 | [`report/`](report/) | Poster (D2) and report (D4) drafts (not started yet) |
 | [`data/`](data/) | Rosbags, maps and photos: local only, never committed |
+| [`hardware/cad/`](hardware/cad/) | Mount designs (`mounts/`, in git); third-party CAD (`third_party/`, local only) |
 | [`.claude/`](.claude/), [`.github/`](.github/) | Shared Claude Code settings; the GitHub Pages deploy workflow |
 
 ## Quick start (laptop, no ROS needed)

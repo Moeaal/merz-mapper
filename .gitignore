@@ -58,3 +58,7 @@ CLAUDE.local.md
 _site/
 web/frontend/node_modules/
 ros2_ws/src/third_party/
+
+# Third-party CAD (rover plate/HAT from Dr Wright, GrabCAD models): local only, public repo
+hardware/cad/third_party/*
+!hardware/cad/third_party/README.md
