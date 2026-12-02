@@ -20,7 +20,7 @@ DRIVER RUNNING / CALIBRATED / ON ROVER.
 | Powered USB 3.0 hub (4-port) | - | - | USB 3.0 | mains/rover supply | ORDERED by supervisor (Nov 2026; received? student to confirm). Not needed in the current power plan: USB devices run from the Jetson's ports (decisions #41) |
 | NVMe SSD 256 GB+ | - | - | M.2 | - | ORDERED by supervisor (Nov 2026; delivery date TBC) |
 | Wireless gamepad | Sony DualSense (PS5). `/joy` (2026-11-19): axes 0 LX, 1 LY, 2 RX, 3 L2, 4 R2, 5 RY, 6-7 d-pad; button 4 L1 | `joy` + `teleop_twist_joy` (`teleop.yaml`: L1 deadman, LY forward, RX turn) | USB-C cable or Bluetooth (paired and trusted 2026-11-19) | - | OWNED; teleop working (USB and Bluetooth) 2026-11-19 |
-| Mast + 3D-printed mounts | camera at ~1.5 m | - | - | - | Mast OWNED (2026-11-09); mounts to design from the CAD models below |
+| Mast + 3D-printed mounts | camera at ~1.5 m | - | - | - | Mast OWNED (2026-11-09), outside diameter to measure (20 mm assumed). LIDAR rack + mast head DESIGNED 2026-12-02 (`hardware/cad/mounts/`, decisions #43), not printed |
 | Calibration checkerboard | - | `camera_calibration` | - | - | OWNED by student (2026-11-09) |
 | Laser distance meter | 40 m+ | - | - | battery | ORDERED by supervisor (Nov 2026; delivery date TBC) |
 
