@@ -12,6 +12,9 @@ The student's own mount designs (see [`../README.md`](../README.md)). Status: **
 | `c920-head_v2.*`, `c920-platform_v2.*` | Collar clamped on the tube top + tilting C920 platform (1/4"-20 screw) |
 | `tube-test-ring_v2.*` | Print first to check the tube fit |
 | `cable-clip_v2.*` | Holds the C920 USB cable on the tube (print 4) |
+| `mast_assembly_v2.py` | Builds the assembly from the parts above (run after `mast_rack_v2.py`) |
+| `mast-assembly_v2.step` / `.glb` | Whole mast assembled: named, coloured parts (opens in Inventor / Fusion 360). The S2 and C920 are plain boxes of their published outer sizes, not their real shapes |
+| `mast-assembly_v2.pdf` | 2-page review sheet for Dr Wright: elevation and plan with key dimensions, parts, fixings, v1 vs v2, items to confirm |
 
 `.step` opens in Fusion 360 for editing; `.stl` goes to the slicer.
 
