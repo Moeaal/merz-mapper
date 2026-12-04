@@ -6,7 +6,7 @@
 > **TESTED** (measured result logged), **PLANNED** (in proposal), **PROPOSED**
 > (suggested, not agreed), **UNKNOWN**.
 
-**Last updated:** 2026-12-02 | **Phase:** Hardware bring-up (pre-O1), plan week 4 of 6 before G1 (18 Dec)
+**Last updated:** 2026-12-04 | **Phase:** Hardware bring-up (pre-O1), plan week 4 of 6 before G1 (18 Dec)
 
 ## Where things stand (30 Nov 2026)
 **Platform (Jetson Orin Nano 8 GB):** JetPack 6.2.x / L4T R36.4.7, Ubuntu 22.04.5, ROS 2 Humble desktop (decisions #32).
@@ -18,7 +18,7 @@ microSD; NVMe not used yet.
 | RPLIDAR C1 (stand-in) | DRIVER RUNNING: `/scan` 10.0 Hz; repo launch `lidar.launch.py` (default `lidar_model:=c1`) | Logbook 2026-11-10, bench bags 10 and 19 Nov |
 | RPLIDAR S2 | RECEIVED 25 Nov; DRIVER RUNNING 30 Nov (driver's `sllidar_s2_launch.py`, DenseBoost, `/scan` 10.01 Hz, health OK). Still to do: 1 m check, repo launch with `lidar_model:=s2`, bench bag. Making S2 the default is PROPOSED (student to approve, decisions #33) | Logbook 2026-11-30 |
 | RealSense D455 | ORDERED, not arrived | - |
-| RealSense D435i (on loan from Dr Wright) | librealsense v2.58.4 + realsense-ros 4.58.4 run, but the camera enumerates at **USB 2.1** -> no IMU. Needs a USB 3 C-to-A cable into a Jetson USB-A port | Logbook 2026-11-30 |
+| RealSense D435i (on loan from Dr Wright) | **IMU GO (conditional), 4 Dec**: USB 3.2; librealsense v2.59.1 RSUSB + realsense-ros 4.59.1 (source); FW 5.17.3.10. `/camera/camera/imu` 200 Hz, gravity 9.97, rotation OK. Left: 10-min run (in the 20-min all-sensors run), IMU uncalibrated, occasional `control_transfer` warnings | Logbook 2026-12-04 |
 | Logitech C920 | DRIVER RUNNING (`c920.launch.py`); rate and USB ID not yet logged | Logbook 2026-11-10 |
 | Motors (2x Waveshare HAT, PCA9685) | ROS drives them: `base_node backend:=pca9685`, forward/turn/timeout correct, **wheels lifted**. Wheel map and min-duty model in decisions #36 | Logbook 2026-11-16, 2026-11-19 |
 | Gamepad (DualSense, Bluetooth) | Teleop works; link-loss stop TESTED (lifted) = safety review R2 | Logbook 2026-11-19 |
@@ -34,7 +34,7 @@ hardware. Website frozen until O1 (robot first), apart from the sign-name change
 ## Progress against the plan (30 Nov, `docs/planning/hardware-arrival-plan.md`)
 - **Done:** week 2 (Jetson, ROS 2, workspace); most of week 3 (C1, S2 driver, C920, bench bags); motors, teleop and the
   link-loss test from week 4; a practice map.
-- **Behind:** mounts (week 3), power for the moving rig and sensors fitted (week 4), udev rules and the D455/IMU test.
+- **Behind:** mounts (week 3), power for the moving rig and sensors fitted (week 4), udev rules (IMU test done on the D435i, 4 Dec).
   The 1-1.5 week lead from 19 Nov has mostly gone into the power design. **G1 is still reachable**, but the rover must be
   battery-powered and mounted by about **11 Dec** for the first real map.
 - **Proposal deviations (all logged, none changes an objective):** C1 used until the S2 is the default (#33); no wheel
@@ -65,8 +65,7 @@ hardware. Website frozen until O1 (robot first), apart from the sign-name change
 | D3 demo, D4 report | May 2027 | TBC |
 
 ## Immediate next tasks (to G1, 18 Dec)
-1. **USB 3 cable** (USB-C to USB-A, 5 Gbps, <= 1 m) -> D435i on a Jetson USB-A port, `lsusb -t` shows 5000M -> **IMU go/no-go**
-   (decisions #22, OPEN_ISSUES #22). This is the biggest software risk left.
+1. ~~IMU go/no-go~~ **GO (conditional), 4 Dec** on the D435i (OPEN_ISSUES #22). Left: 10-min run inside the 20-min all-sensors run; IMU noise bag.
 2. **S2:** 1 m wall check with the laser meter, repo launch `lidar_model:=s2`, 2-min bench bag. Then decide whether S2 becomes
    the default (#33) and write udev rules that tell the C1 and S2 apart (same CP210x ID, OPEN_ISSUES #31).
 3. **Power (blocks every floor test):** measure motor stall current (OPEN_ISSUES #28), confirm fuse values, order the parts on
@@ -82,10 +81,8 @@ hardware. Website frozen until O1 (robot first), apart from the sign-name change
 ## Active blockers
 - **Rover not self-contained** (mains, breadboard, bench supply): blocks every floor test. Needs the power board (#37, #41),
   wiring off the breadboard and mounts (CAD models now in hand).
-- **No IMU yet:** D455 not arrived; D435i stuck on USB 2 until the cable arrives.
 - Motor stall current unknown: needed for fuse values before the board is built (OPEN_ISSUES #28).
-- Watch: D455/D435i IMU on JetPack 6 (#22); L4T 36.4.7 vs planned 36.5.2 (#27); D435i firmware 5.10.13 is below the
-  5.13.0.50 minimum in decisions #21 (OPEN_ISSUES #32).
+- Watch: repeat the IMU check on the D455 (#22); L4T 36.4.7 vs planned 36.5.2 (#27). Firmware floor is now 5.17.3.10 (#21).
 
 ## Memory files
 `docs/INDEX.md` (all docs by category) | `docs/decisions.md` (engineering decisions) | `docs/HARDWARE_REGISTER.md` | `docs/SOFTWARE_ARCHITECTURE.md` | `docs/OPEN_ISSUES.md` | `docs/RESEARCH_INDEX.md` | `docs/logbook/` | `docs/meetings/` | `docs/runbooks/o1-checklist.md` (what is left for G1) | `docs/runbooks/build-guide.md` (hardware procedure) | `docs/planning/hardware-arrival-plan.md` (week-by-week timeline) | `docs/planning/experiments.md` | `docs/software/database-schema.md` | `docs/archive/` (finished plans and history)
