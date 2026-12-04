@@ -39,15 +39,15 @@ go on to the next Tier 1 item; do not start Tier 2. Tier 3 waits until Tier 1 is
 - [ ] Versions table filled in: L4T, JetPack, CUDA, TensorRT, power mode (runbook §1) -> *L4T R36.4.7, Ubuntu 22.04.5 logged; CUDA, TensorRT and power mode still to log*
 - [ ] Power mode set and recorded; USB autosuspend off; SSH works (runbook §3) -> *SSH works (2026-11-10); MAXN SUPER set but `nvpmodel -q` not logged; USB autosuspend not yet off*
 - [x] ROS 2 Humble installed; the `/chatter` pub/echo gate passes (runbook §4.1) -> *DONE 2026-11-10 (talker/listener)*
-- [ ] librealsense **v2.59.1** built with RSUSB; `rs-enumerate-devices` shows the D455 on **USB 3.x** (runbook §4.2) -> *partly: v2.58.4 + realsense-ros 4.58.4 built and run with the borrowed D435i, but on USB 2.1 (2026-11-30)*
-- [ ] Workspace imported; `rf2o_laser_odometry`, `sllidar_ros2`, `realsense2_camera`, `explore_lite` each build alone (runbook §4.4) -> *rf2o, sllidar_ros2, explore_lite built 2026-11-10; realsense2_camera 4.58.4 built 2026-11-30 (D435i)*
+- [ ] librealsense **v2.59.1** built with RSUSB; `rs-enumerate-devices` shows the D455 on **USB 3.x** (runbook §4.2) -> *2026-12-04: v2.59.1 RSUSB + realsense-ros 4.59.1 built; borrowed D435i on **USB 3.2**. Tick when the D455 shows 3.x*
+- [ ] Workspace imported; `rf2o_laser_odometry`, `sllidar_ros2`, `realsense2_camera`, `explore_lite` each build alone (runbook §4.4) -> *rf2o, sllidar_ros2, explore_lite built 2026-11-10; realsense2_camera 4.59.1 built 2026-12-04 (replaces apt 4.58.4)*
 - [x] Full `colcon build` and `colcon test` pass on the Jetson (OPEN_ISSUES #16); third-party commits recorded -> *DONE 2026-11-10 (12 packages; 41 third-party lint failures ignored; 1 ours fixed, PR #20); commits logged*
 - [ ] udev rules installed with the real IDs; `/dev/rplidar` and `/dev/c920` survive a replug (runbook §5) -> *`/dev/rplidar` works with the C1; S2 adapter is the same CP210x ID, so the rule needs the serial (OPEN_ISSUES #31); C920 symlink and replug test not yet logged*
 
 ### D. Sensors one at a time, on the bench (week 3)
 - [ ] **RPLIDAR S2:** `/scan` at about 10 Hz for 5 min; outline correct in RViz (runbook §6.1) -> *C1 stand-in: `/scan` 10.0 Hz, bench bags 2026-11-10/19. **S2 running 2026-11-30** (driver's launch file, DenseBoost, 10.01 Hz over 131 scans, health OK); still to do: 5 min run, RViz outline, 1 m check, repo launch `lidar_model:=s2`*
 - [ ] **D455 depth + colour:** colour and aligned depth at about 15 Hz for 10 min, direct port; 2 m wall reads about 2 m (runbook §6.2) -> *D435i stand-in runs, but only small profiles on USB 2 (1280x720 @ 6 fps)*
-- [ ] **D455 IMU: GO / NO-GO by the end of its time-boxed day** (runbook §6.3) -> *can be run on the D435i (same BMI055 IMU and driver) once it is on USB 3*
+- [ ] **D455 IMU: GO / NO-GO by the end of its time-boxed day** (runbook §6.3) -> *2026-12-04: **GO (conditional)** on the D435i: 200 Hz, gravity 9.97, rotation responds, FW 5.17.3.10. Run lasted ~5 min with 2 short control_transfer bursts (no data loss); full 10 min goes into the 20-min all-sensors run*
   - [ ] GO: `/camera/camera/imu` steady for 10 min; rotation shows on the right axis; firmware version logged
   - [ ] or NO-GO logged, with the fallback chosen (distro-decision.md §5) and Dr Wright told
 - [ ] **C920:** `/sign_cam/image_raw` at about 10 Hz, 1920x1080 MJPEG (runbook §6.4) -> *running 2026-11-10 (student report); rate and resolution not yet logged*
